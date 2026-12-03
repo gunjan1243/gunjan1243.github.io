@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Governance Roadmap and Playbook | Gunjan Kumar</title>
+<meta name="description" content="An end-to-end data governance roadmap and practical playbook for a billing and revenue data domain, by Gunjan Kumar.">
+<meta name="theme-color" content="#030712">
+<link rel="canonical" href="https://analyticswithgunjan.in/governance-playbook.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Data Governance Roadmap and Playbook | Gunjan Kumar">
+<meta property="og:description" content="A 24-week roadmap and a practical playbook for governing billing and revenue data: roles, standards, data quality rules, issue management and metrics.">
+<meta property="og:url" content="https://analyticswithgunjan.in/governance-playbook.html">
+<meta property="og:image" content="https://analyticswithgunjan.in/og-image.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a practitioner's playbook, calm and exact
+   IDEA an operating manual for trusted data, phase by phase
+   PICTURE a 24-week roadmap drawn as a timeline with gates
+   COLOUR the site's deep navy, slate panels, mint for milestones, soft blue for phases
+   TYPE Space Grotesk headings, Inter text, JetBrains Mono for SQL
+   LAYOUT title and summary, then the roadmap timeline full width, then playbook sections with a sticky contents bar */
+:root{color-scheme:dark;--bg:#030712;--panel:#0b1324;--panel2:#111c33;--ink:#e6edf7;--mute:#9fb0c8;--rule:#1e2a44;--mint:#6ee7b7;--blue:#7cb4ff;--grey:#64748b;--amber:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.ruled{border-top:1px solid var(--rule)}
+.mute{color:var(--mute)}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo img{width:32px;height:32px;border-radius:8px}.logo span{color:var(--mint)}
+.back{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}.back:hover{color:var(--ink)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);border-top:1px solid var(--rule);scrollbar-width:thin}
+.toc a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule)}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:var(--mint)}
+.hero{background:radial-gradient(90% 120% at 100% 0%,#0f2f2a,var(--bg) 60%)}
+.kicker{color:var(--mint);font-weight:600;margin-bottom:12px}
+.lede{font-size:19px;color:var(--mute);max-width:44em;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.facts div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.facts b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--mint)}
+.facts span{color:var(--mute);font-size:14px}
+.note{border-left:3px solid var(--mint);background:var(--panel);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--mute);font-size:15px;margin-top:24px}
+/* roadmap */
+.gantt{margin-top:24px;background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:20px 22px 24px;overflow-x:auto}
+.ghead,.grow{display:grid;grid-template-columns:200px minmax(520px,1fr);gap:16px;align-items:center}
+.gscale{position:relative;height:24px;font-size:13px;color:var(--mute)}
+.gscale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.grow{padding:10px 0;border-top:1px solid var(--rule)}
+.grow b{font-family:"Space Grotesk",sans-serif;font-size:16px;display:block}
+.grow small{color:var(--mute);font-size:13px}
+.track{position:relative;height:34px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--rule) calc(100%/12 - 1px),var(--rule) calc(100%/12))}
+.bar{position:absolute;top:5px;height:24px;border-radius:7px;background:linear-gradient(90deg,#3b6fb6,var(--blue));display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:#06142b;white-space:nowrap;padding-right:18px;overflow:hidden}
+.bar.go{background:linear-gradient(90deg,#2aa77d,var(--mint))}
+.gate{position:absolute;top:3px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);display:grid;place-items:center;font-size:12px;color:var(--amber);font-weight:700}
+.glegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--mute)}
+.glegend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ph{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.ph .wk{font-size:13px;font-weight:600;color:var(--blue)}
+.ph h3{margin:4px 0 10px}
+.ph dl{margin:0;display:grid;gap:8px}
+.ph dt{font-weight:600;font-size:14px;color:var(--mint)}
+.ph dd{margin:0;color:var(--mute);font-size:15px}
+.ph ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+/* tables */
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--rule);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel2);font-weight:600;font-size:14px;color:var(--ink)}
+td{color:var(--mute)}
+td:first-child{color:var(--ink);font-weight:500}
+tr:last-child td{border-bottom:0}
+.raci td{text-align:center;font-weight:700}
+.raci td:first-child{text-align:left}
+.R{color:var(--blue)}.A{color:var(--mint)}.C{color:var(--amber)}.I{color:var(--grey)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px;counter-reset:s}
+.flow div{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 12px;font-size:14px;color:var(--mute)}
+.flow div b{display:block;color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:4px}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:12px;background:var(--mint);color:#04231a;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.code{position:relative;margin-top:12px}
+pre{margin:0;background:#060c1a;border:1px solid var(--rule);border-radius:12px;padding:16px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#cfe3ff}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--mint)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--mint);border-color:var(--mint);color:#04231a}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases,.cards{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Page"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo-mark.svg" alt="" width="32" height="32"><b>GK<span>.</span></b></a>
+<a class="back" href="index.html#projects">← Back to portfolio</a>
+</div>
+<div class="toc" aria-label="Contents"><a href="#roadmap">Roadmap</a><a href="#phases">Phase details</a><a href="#model">Operating model</a><a href="#raci">RACI</a><a href="#cde">Critical data</a><a href="#quality">Data quality rules</a><a href="#issues">Issue management</a><a href="#policies">Policies</a><a href="#metrics">Metrics</a><a href="#templates">Templates</a></div>
+</nav>
+
+<header class="band hero"><div class="wrap">
+<p class="kicker">Portfolio project · Data governance</p>
+<h1>Data Governance Roadmap and Playbook</h1>
+<p class="lede">A practical, 24-week plan to make billing and revenue data accurate, owned and audit-ready, plus the playbook teams follow once it is running.</p>
+<div class="facts">
+<div><b>24</b><span>weeks from kick-off to scale-out</span></div>
+<div><b>6</b><span>phases, each closed by a sign-off gate</span></div>
+<div><b>6</b><span>data quality dimensions with measurable rules</span></div>
+<div><b>5</b><span>governance metrics reviewed monthly</span></div>
+</div>
+<p class="note">This is a framework written from my hands-on experience setting up data quality standards, ownership models and compliance controls. The examples use a generic billing domain and contain no client or employer data.</p>
+</div></header>
+
+<section class="band ruled" id="roadmap" aria-labelledby="rm-h"><div class="wrap">
+<h2 id="rm-h">The end-to-end roadmap</h2>
+<p class="mute">Each phase ends with a gate: the governance council signs off before the next phase starts, so effort never runs ahead of agreement.</p>
+<div class="gantt" role="img" aria-label="Roadmap timeline: Mobilize weeks 1 to 2, Assess weeks 3 to 6, Design weeks 7 to 10, Build weeks 11 to 16, Pilot weeks 17 to 20, Scale and sustain from week 21 onwards. A sign-off gate closes each phase.">
+<div class="ghead"><span></span><div class="gscale" id="scale"></div></div>
+<div id="rows"></div>
+<div class="glegend"><span><i style="background:var(--blue)"></i>Set-up and design phases</span><span><i style="background:var(--mint)"></i>Delivery phases</span><span><i style="border:2px solid var(--amber);border-radius:50%"></i>Sign-off gate</span></div>
+</div>
+</div></section>
+
+<section class="band ruled" id="phases" aria-labelledby="ph-h"><div class="wrap">
+<h2 id="ph-h">Phase by phase</h2>
+<div class="phases" id="phasecards"></div>
+</div></section>
+
+<section class="band ruled" id="model" aria-labelledby="om-h"><div class="wrap">
+<h2 id="om-h">Operating model: who does what</h2>
+<p class="mute">Governance works when every critical data element has a named owner and a named steward. These six roles cover it.</p>
+<div class="tw"><table>
+<thead><tr><th>Role</th><th>Who it usually is</th><th>Main responsibilities</th></tr></thead>
+<tbody>
+<tr><td>Executive sponsor</td><td>Finance or operations head</td><td>Sets priorities, funds the program, resolves escalations</td></tr>
+<tr><td>Governance council</td><td>Sponsor, data owners, IT and compliance leads</td><td>Approves policies, standards and rules; reviews metrics monthly</td></tr>
+<tr><td>Data owner</td><td>Business leader for a data domain, such as billing</td><td>Accountable for definitions, quality thresholds and access decisions</td></tr>
+<tr><td>Data steward</td><td>Business analyst or subject-matter expert</td><td>Maintains definitions and rules, triages issues, trains users</td></tr>
+<tr><td>Data custodian</td><td>IT, data engineering or DBA team</td><td>Implements checks, controls, backups and access in the systems</td></tr>
+<tr><td>Data consumers</td><td>Analysts, finance teams, leadership</td><td>Use data as defined and report issues through the agreed workflow</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band ruled" id="raci" aria-labelledby="raci-h"><div class="wrap">
+<h2 id="raci-h">RACI for key activities</h2>
+<p class="mute"><b class="R">R</b> Responsible · <b class="A">A</b> Accountable · <b class="C">C</b> Consulted · <b class="I">I</b> Informed</p>
+<div class="tw"><table class="raci">
+<thead><tr><th>Activity</th><th>Sponsor</th><th>Council</th><th>Owner</th><th>Steward</th><th>Custodian</th></tr></thead>
+<tbody>
+<tr><td>Approve policies and standards</td><td class="I">I</td><td class="A">A</td><td class="C">C</td><td class="R">R</td><td class="C">C</td></tr>
+<tr><td>Define a critical data element</td><td class="I">I</td><td class="I">I</td><td class="A">A</td><td class="R">R</td><td class="C">C</td></tr>
+<tr><td>Set a data quality rule and threshold</td><td class="I">I</td><td class="C">C</td><td class="A">A</td><td class="R">R</td><td class="C">C</td></tr>
+<tr><td>Build an automated quality check</td><td class="I">I</td><td class="I">I</td><td class="C">C</td><td class="C">C</td><td class="A">A / R</td></tr>
+<tr><td>Resolve a data quality issue</td><td class="I">I</td><td class="I">I</td><td class="A">A</td><td class="R">R</td><td class="R">R</td></tr>
+<tr><td>Grant access to sensitive data</td><td class="I">I</td><td class="I">I</td><td class="A">A</td><td class="C">C</td><td class="R">R</td></tr>
+<tr><td>Change a definition or rule</td><td class="I">I</td><td class="A">A</td><td class="C">C</td><td class="R">R</td><td class="C">C</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band ruled" id="cde" aria-labelledby="cde-h"><div class="wrap">
+<h2 id="cde-h">Critical data elements: billing domain example</h2>
+<p class="mute">Start small. These eight elements drive invoicing, revenue reporting and audit, so they are governed first.</p>
+<div class="tw"><table>
+<thead><tr><th>Element</th><th>Business definition</th><th>Key rule</th></tr></thead>
+<tbody>
+<tr><td>Invoice ID</td><td>Unique identifier of an issued invoice</td><td>Unique, never blank, never reused</td></tr>
+<tr><td>Customer ID</td><td>Billing account the invoice is raised against</td><td>Must exist in the customer master</td></tr>
+<tr><td>Invoice date</td><td>Date the invoice was issued</td><td>Not in the future; within the open billing period</td></tr>
+<tr><td>Invoice amount</td><td>Total billed before tax, in invoice currency</td><td>Equals the sum of its line items</td></tr>
+<tr><td>Tax amount</td><td>Tax charged on the invoice</td><td>Matches the rate for the customer's tax region</td></tr>
+<tr><td>Currency</td><td>ISO 4217 code of the invoice</td><td>From the approved currency list</td></tr>
+<tr><td>Invoice status</td><td>Draft, issued, paid, overdue, cancelled or credited</td><td>Only allowed values and transitions</td></tr>
+<tr><td>Payment due date</td><td>Date payment is due under the agreed terms</td><td>On or after the invoice date</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band ruled" id="quality" aria-labelledby="dq-h"><div class="wrap">
+<h2 id="dq-h">Data quality dimensions and rules</h2>
+<p class="mute">Every rule has a measure, a threshold and an owner, so a quality score always means the same thing.</p>
+<div class="tw"><table>
+<thead><tr><th>Dimension</th><th>Question it answers</th><th>Example rule</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Completeness</td><td>Is the value there?</td><td>Customer ID is populated on every invoice</td><td>100%</td></tr>
+<tr><td>Validity</td><td>Is it in the allowed format or list?</td><td>Status is one of the six allowed values</td><td>100%</td></tr>
+<tr><td>Accuracy</td><td>Does it match reality or the source?</td><td>Invoice amount equals the sum of line items</td><td>99.9%</td></tr>
+<tr><td>Consistency</td><td>Does it agree across systems?</td><td>Billing totals reconcile to the finance ledger</td><td>100% within tolerance</td></tr>
+<tr><td>Uniqueness</td><td>Is it recorded only once?</td><td>No duplicate invoice IDs</td><td>100%</td></tr>
+<tr><td>Timeliness</td><td>Is it available when needed?</td><td>Daily billing load finished by 7:00 AM</td><td>98% of days</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:28px">Sample SQL checks</h3>
+<p class="mute">Each check returns the rows that break the rule; zero rows means the rule passes.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>-- Uniqueness: duplicate invoice IDs
+SELECT invoice_id, COUNT(*) AS occurrences
+FROM billing.invoices
+GROUP BY invoice_id
+HAVING COUNT(*) &gt; 1;</code></pre></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>-- Accuracy: invoice total must equal the sum of its lines
+SELECT i.invoice_id, i.invoice_amount, SUM(l.line_amount) AS line_total
+FROM billing.invoices i
+JOIN billing.invoice_lines l ON l.invoice_id = i.invoice_id
+GROUP BY i.invoice_id, i.invoice_amount
+HAVING ABS(i.invoice_amount - SUM(l.line_amount)) &gt; 0.01;</code></pre></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>-- Completeness and validity: missing customers or unknown status
+SELECT invoice_id, customer_id, status
+FROM billing.invoices
+WHERE customer_id IS NULL
+   OR status NOT IN ('DRAFT','ISSUED','PAID','OVERDUE','CANCELLED','CREDITED');</code></pre></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>-- Data quality score for the dashboard: share of rows passing all rules
+SELECT CAST(invoice_date AS DATE) AS load_date,
+       ROUND(100.0 * SUM(CASE WHEN customer_id IS NOT NULL
+                               AND status IN ('DRAFT','ISSUED','PAID','OVERDUE','CANCELLED','CREDITED')
+                               AND due_date &gt;= invoice_date
+                              THEN 1 ELSE 0 END) / COUNT(*), 2) AS dq_score_pct
+FROM billing.invoices
+GROUP BY CAST(invoice_date AS DATE)
+ORDER BY load_date;</code></pre></div>
+</div></section>
+
+<section class="band ruled" id="issues" aria-labelledby="is-h"><div class="wrap">
+<h2 id="is-h">Issue management workflow</h2>
+<p class="mute">Every data issue follows the same seven steps, tracked as tickets in Jira so nothing is fixed silently or forgotten.</p>
+<div class="flow">
+<div><b>Detect</b>An automated check or a user flags a problem</div>
+<div><b>Log</b>Ticket with rule, records affected and impact</div>
+<div><b>Triage</b>Steward sets severity and assigns an owner</div>
+<div><b>Root cause</b>Source, process or system cause identified</div>
+<div><b>Fix</b>Custodian corrects data and the cause</div>
+<div><b>Verify</b>Check re-run; steward confirms the fix</div>
+<div><b>Close</b>Learning recorded; rule updated if needed</div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Severity</th><th>Example</th><th>Response</th><th>Resolution target</th></tr></thead>
+<tbody>
+<tr><td>Critical</td><td>Customers invoiced the wrong amount</td><td>Within 2 hours</td><td>1 business day</td></tr>
+<tr><td>High</td><td>Revenue report does not reconcile to the ledger</td><td>Same day</td><td>3 business days</td></tr>
+<tr><td>Medium</td><td>Missing values in a non-critical field</td><td>2 business days</td><td>10 business days</td></tr>
+<tr><td>Low</td><td>Inconsistent naming or formatting</td><td>Next weekly review</td><td>Next release</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band ruled" id="policies" aria-labelledby="po-h"><div class="wrap">
+<h2 id="po-h">Policies and standards</h2>
+<div class="cards">
+<div class="card"><h3>Data definition standard</h3><p>Every critical element has one approved definition, owner and calculation, kept in the business glossary.</p></div>
+<div class="card"><h3>Data quality standard</h3><p>Rules, thresholds and measurement frequency for each dimension, reviewed by the council every quarter.</p></div>
+<div class="card"><h3>Access and privacy</h3><p>Least-privilege access, approved by the data owner. Personal data handled under applicable law, such as India's Digital Personal Data Protection Act, 2023.</p></div>
+<div class="card"><h3>Change control</h3><p>No change to a definition, rule or report logic without a ticket, impact review and sign-off.</p></div>
+<div class="card"><h3>Retention and archiving</h3><p>Billing records kept for the legally required period, then archived or deleted on a schedule.</p></div>
+<div class="card"><h3>Naming and metadata</h3><p>Consistent table and field naming, with source, owner and refresh time recorded for every dataset.</p></div>
+</div>
+</div></section>
+
+<section class="band ruled" id="metrics" aria-labelledby="me-h"><div class="wrap">
+<h2 id="me-h">How success is measured</h2>
+<p class="mute">The council reviews these five metrics every month on a Tableau scorecard.</p>
+<div class="tw"><table>
+<thead><tr><th>Metric</th><th>How it is calculated</th><th>Target after 6 months</th></tr></thead>
+<tbody>
+<tr><td>Data quality score</td><td>Share of critical records passing all rules</td><td>99% or higher</td></tr>
+<tr><td>Ownership coverage</td><td>Share of critical elements with a named owner and steward</td><td>100%</td></tr>
+<tr><td>Glossary coverage</td><td>Share of critical elements with an approved definition</td><td>100%</td></tr>
+<tr><td>Issue resolution within target</td><td>Share of issues closed within their severity target</td><td>90% or higher</td></tr>
+<tr><td>Ageing open issues</td><td>Number of issues open longer than 30 days</td><td>Trending down month on month</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band ruled" id="templates" aria-labelledby="te-h"><div class="wrap">
+<h2 id="te-h">Templates</h2>
+<div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="card"><h3>Data quality rule</h3><p>Rule ID · Critical element · Dimension · Rule description · SQL or logic · Threshold · Frequency · Owner · Steward · Action if failed</p></div>
+<div class="card"><h3>Issue log</h3><p>Issue ID · Date found · Rule broken · Records affected · Business impact · Severity · Owner · Root cause · Fix · Date closed</p></div>
+</div>
+<div class="cta"><a class="btn solid" href="index.html#contact">Discuss a governance role with me</a><a class="btn" href="index.html#projects">Back to projects</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Gunjan Kumar · Analytics with Gunjan</span><span>analyticswithgunjan.in</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=24;
+const phases=[
+{n:'Mobilize',w:[1,2],go:0,s:'Sponsor, scope and charter',a:['Confirm sponsor and the billing and revenue scope','Write the governance charter and success measures','Form the governance council and set a monthly rhythm'],d:'Governance charter, council members, communication plan',g:'Sponsor signs the charter'},
+{n:'Assess',w:[3,6],go:0,s:'Current state and baseline',a:['Interview finance, billing and IT stakeholders','Map systems, data flows and lineage for billing data','Profile data in SQL to set a quality baseline','Score governance maturity and list pain points'],d:'Current-state report, lineage map, baseline quality scorecard',g:'Council agrees the baseline and priorities'},
+{n:'Design',w:[7,10],go:0,s:'Rules, roles and standards',a:['Agree the operating model and RACI','Select critical data elements and write definitions','Set quality rules and thresholds for each element','Draft policies: definitions, access, change control, retention'],d:'Playbook version 1, critical data element list, rule catalogue',g:'Council approves the playbook'},
+{n:'Build',w:[11,16],go:1,s:'Checks, glossary and dashboard',a:['Automate quality checks in SQL and the ETL pipeline','Publish the business glossary and metadata','Set up the issue workflow in Jira','Build the data quality scorecard in Tableau','Review access controls with IT and compliance'],d:'Automated checks, glossary, issue workflow, quality dashboard',g:'UAT sign-off by the data owner'},
+{n:'Pilot',w:[17,20],go:1,s:'Run it on billing data',a:['Run all checks daily on the billing domain','Train stewards and data consumers','Track issues and fix root causes','Tune thresholds based on real results'],d:'Pilot results, refined rules, trained stewards',g:'Pilot metrics meet targets'},
+{n:'Scale and sustain',w:[21,24],go:1,s:'Extend and embed',a:['Extend to revenue, collections and customer data','Hand over to business-as-usual ownership','Run monthly council reviews and quarterly rule reviews','Refresh training and the playbook every six months'],d:'Expanded scope, BAU operating rhythm, playbook version 2',g:'Quarterly review against the success measures'}];
+let sc='';for(let w=1;w<W;w+=4){sc+=`<span style="left:${(w-.5)/W*100}%">Wk ${w}</span>`}sc+=`<span style="left:${(W-.5)/W*100}%">Wk ${W}</span>`;$('scale').innerHTML=sc;
+$('rows').innerHTML=phases.map((p,i)=>{const l=(p.w[0]-1)/W*100,wd=(p.w[1]-p.w[0]+1)/W*100;const lab=`Wk ${p.w[0]}–${p.w[1]}${i===phases.length-1?'+':''}`;return `<div class="grow"><div><b>${i}. ${p.n}</b><small>${p.s}</small></div><div class="track"><div class="bar${p.go?' go':''}" style="left:${l}%;width:${wd}%">${lab}</div><span class="gate" style="left:${p.w[1]/W*100}%" title="${p.g}">✓</span></div></div>`}).join('');
+$('phasecards').innerHTML=phases.map((p,i)=>`<article class="ph"><p class="wk">Phase ${i} · Weeks ${p.w[0]}–${p.w[1]}${i===phases.length-1?', then ongoing':''}</p><h3>${p.n}: ${p.s}</h3><dl><dt>Key activities</dt><dd><ul>${p.a.map(x=>`<li>${x}</li>`).join('')}</ul></dd><dt>Deliverables</dt><dd>${p.d}</dd><dt>Gate to move on</dt><dd>${p.g}</dd></dl></article>`).join('');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+}
+</script>
+</body>
+</html>

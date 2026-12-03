@@ -15,14 +15,14 @@
 <meta property="og:title" content="Gunjan Kumar | Senior Business Analyst, BI &amp; Data Analytics">
 <meta property="og:description" content="10+ years turning billing, invoicing and revenue data into decision-ready business intelligence. Case studies, projects, experience and resume.">
 <meta property="og:url" content="https://analyticswithgunjan.in/">
-<meta property="og:image" content="https://analyticswithgunjan.in/og-image.jpg?v=2">
+<meta property="og:image" content="https://analyticswithgunjan.in/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gunjan Kumar, Senior Business Analyst, BI and Data Analytics">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gunjan Kumar | Senior Business Analyst, BI &amp; Data Analytics">
 <meta name="twitter:description" content="10+ years turning billing, invoicing and revenue data into decision-ready business intelligence.">
-<meta name="twitter:image" content="https://analyticswithgunjan.in/og-image.jpg?v=2">
+<meta name="twitter:image" content="https://analyticswithgunjan.in/og-image.jpg?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Kumar","jobTitle":"Senior Business Analyst","url":"https://analyticswithgunjan.in/","image":"https://analyticswithgunjan.in/photo.jpg","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/gunjan-kumar-04a11936/"],"knowsAbout":["Business Analysis","Business Intelligence","Data Analytics","SQL","Tableau","Snowflake"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +89,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10
 .portrait{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1}
 .ring{position:absolute;inset:8%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--mint) 55%,transparent);animation:spin 40s linear infinite}
 .photo{position:absolute;inset:20%;border-radius:50%;overflow:hidden;border:3px solid var(--mint);box-shadow:0 0 0 10px color-mix(in srgb,var(--mint) 10%,transparent)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .chip{position:absolute;background:var(--panel2);border:1px solid var(--rule);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--mute);white-space:nowrap}
 .chip b{display:block;font:700 22px "Space Grotesk",sans-serif;color:var(--mint);line-height:1.1}
 .c1{left:0;top:10%}.c2{right:0;top:38%}.c3{left:4%;bottom:6%}
@@ -230,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 <div class="portrait">
 <div class="ring"></div>
-<div class="photo"><img src="photo.jpg" alt="Portrait of Gunjan Kumar" width="155" height="201"></div>
+<div class="photo"><img src="photo.jpg" alt="Portrait of Gunjan Kumar" width="800" height="800"></div>
 <div class="chip c1"><b>−15%</b>operating costs</div>
 <div class="chip c2"><b>+35%</b>profit margins</div>
 <div class="chip c3"><b>+30%</b>customer satisfaction</div>
@@ -358,10 +358,10 @@ const projects=[
 {t:'A BI roadmap teams actually used',c:'Case studies',st:'Case study · BI strategy',a:'road',m:'+20% productivity',d:'Set the analytics roadmap, rebuilt reporting on sound data models and ETL, and ran training sessions to drive adoption.',k:['Tableau','Sisense','Data modeling']},
 {t:'Billing and Revenue KPI Dashboard',c:'Dashboards',st:'Build · In progress',a:'dash',d:'An executive Tableau dashboard tracking invoice cycle time, revenue leakage and collections, built on a modeled Snowflake dataset.',k:['Tableau','Snowflake','SQL'],code:1},
 {t:'SQL Data Quality Toolkit',c:'SQL',st:'Build · In progress',a:'sql',d:'Reusable SQL checks for completeness, duplicates, referential integrity and reconciliation, each explained with a worked example.',k:['SQL','PostgreSQL','Data quality'],code:1},
-{t:'Data Governance Playbook',c:'Governance',st:'Build · Planned',a:'gov',d:'A practical guide to setting up data ownership, quality rules and controls for a finance data domain.',k:['Data governance','Documentation'],code:1},
+{t:'Data Governance Roadmap and Playbook',c:'Governance',st:'Build · Published',a:'gov',d:'A 24-week roadmap and a practical playbook for billing and revenue data: roles, RACI, critical data elements, quality rules with SQL checks, issue management and metrics.',k:['Data governance','Data quality','SQL'],link:'governance-playbook.html',lt:'Read the roadmap and playbook'},
 {t:'Power BI Rebuild',c:'Learning',st:'Build · Learning in public',a:'pbi',d:'The billing dashboard rebuilt in Power BI to compare the two tools side by side.',k:['Power BI','Tableau'],code:1}];
 const cats=['All',...new Set(projects.map(p=>p.c))];
-$('proj').innerHTML=projects.map(p=>`<article class="pj" data-c="${p.c}"><div class="art"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[p.a]}</svg>${p.m?`<span class="metric">${p.m}</span>`:''}</div><div class="in"><p class="st">${p.st}</p><h3>${p.t}</h3><p>${p.d}</p><ul class="tags">${p.k.map(x=>`<li>${x}</li>`).join('')}</ul>${p.code?'<div class="acts"><span>GitHub link added at release</span></div>':''}</div></article>`).join('');
+$('proj').innerHTML=projects.map(p=>`<article class="pj" data-c="${p.c}"><div class="art"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[p.a]}</svg>${p.m?`<span class="metric">${p.m}</span>`:''}</div><div class="in"><p class="st">${p.st}</p><h3>${p.t}</h3><p>${p.d}</p><ul class="tags">${p.k.map(x=>`<li>${x}</li>`).join('')}</ul>${p.link?`<div class="acts"><a class="btn solid" href="${p.link}">${p.lt} →</a></div>`:p.code?'<div class="acts"><span>GitHub link added at release</span></div>':''}</div></article>`).join('');
 $('filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${c}">${c}</button>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);
