@@ -252,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div>
 <h2 id="ct-h">Let's build something trustworthy together</h2>
 <p class="intro">I'm open to Senior Business Analyst and BI roles where trusted data matters. Send me a message and I'll reply within two working days.</p>
-<p class="note">Email: <a href="mailto:gk@analyticswithgunjan.in">gk@analyticswithgunjan.in</a><br>LinkedIn: <a href="https://www.linkedin.com/in/gunjan-kumar-04a11936/">linkedin.com/in/gunjan-kumar-04a11936</a><br>Bengaluru, India</p>
+<p class="note">Email: <a href="mailto:gunjan_kumar@outlook.com">gunjan_kumar@outlook.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/gunjan-kumar-04a11936/">linkedin.com/in/gunjan-kumar-04a11936</a><br>Bengaluru, India</p>
 <div class="cta"><a class="btn" href="Gunjan_Kumar_Resume.pdf" download="Gunjan_Kumar_Resume.pdf">Resume (PDF)</a><a class="btn" href="Gunjan_Kumar_Resume.docx" download="Gunjan_Kumar_Resume.docx">Resume (Word)</a></div>
 </div>
 <form class="inq" id="inq" novalidate>
@@ -361,8 +361,8 @@ const roles=[
 {t:'Data Governance Analyst',b:['Data quality standards and ownership models','Compliance controls for finance data','Audit-ready, traceable reporting']}];
 $('fitcards').innerHTML=roles.map((r,i)=>`<div class="sk"><h3><i></i>${r.t}</h3><ul>${r.b.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn ask" data-i="${i}">Ask me about this role</button></div>`).join('');
 
-/* contact form: delivered by Web3Forms to gk@analyticswithgunjan.in */
-const ACCESS_KEY='PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
+/* contact form: delivered by Web3Forms to gunjan_kumar@outlook.com */
+const ACCESS_KEY='643fa203-c84e-4c10-b495-3a19b9a8d009';
 const form=$('inq'),sel=$('f-topic'),nm=$('f-name'),em=$('f-email'),co=$('f-co'),msg=$('f-msg'),st=$('msg-status'),send=$('f-send');
 sel.innerHTML=['General enquiry',...roles.map(r=>r.t+' role'),'Something else'].map(x=>`<option>${x}</option>`).join('');
 $('fitcards').addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;sel.selectedIndex=+b.dataset.i+1;$('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>nm.focus({preventScroll:true}),400)});
@@ -370,11 +370,11 @@ const say=(t,ok)=>{st.textContent=t;st.style.color=ok?'var(--mint)':'#fca5a5'};
 form.addEventListener('submit',async e=>{e.preventDefault();
 if(!nm.value.trim()||!em.value.trim()||!msg.value.trim()){say('Please fill in your name, email and message.',false);return}
 if(!em.checkValidity()){say('Please enter a valid email address.',false);em.focus();return}
-if(ACCESS_KEY.startsWith('PASTE')){say('The contact form is not switched on yet. Please email gk@analyticswithgunjan.in instead.',false);return}
+if(ACCESS_KEY.startsWith('PASTE')){say('The contact form is not switched on yet. Please email gunjan_kumar@outlook.com instead.',false);return}
 send.disabled=true;send.textContent='Sending…';say('',true);
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:`Portfolio message: ${sel.value}`,from_name:'analyticswithgunjan.in',name:nm.value.trim(),email:em.value.trim(),replyto:em.value.trim(),company:co.value.trim(),regarding:sel.value,message:msg.value.trim(),botcheck:$('f-bot').checked})});
-const d=await r.json();if(d.success){form.reset();say('Thank you. Your message has been sent, and I will reply soon.',true)}else{say('Sorry, the message could not be sent. Please email gk@analyticswithgunjan.in.',false)}}
-catch(err){say('Sorry, the message could not be sent. Please email gk@analyticswithgunjan.in.',false)}
+const d=await r.json();if(d.success){form.reset();say('Thank you. Your message has been sent, and I will reply soon.',true)}else{say('Sorry, the message could not be sent. Please email gunjan_kumar@outlook.com.',false)}}
+catch(err){say('Sorry, the message could not be sent. Please email gunjan_kumar@outlook.com.',false)}
 finally{send.disabled=false;send.textContent='Send message'}});
 
 /* resume download menu */
