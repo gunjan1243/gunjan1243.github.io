@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Gunjan Kumar, Senior Business Analyst and BI professional in Bengaluru with 10+ years in data analytics, business intelligence and data governance.">
 <meta name="theme-color" content="#030712">
-<title>Gunjan Kumar Portfolio</title>
+<title>Gunjan Kumar | Senior Business Analyst, BI &amp; Data Analytics</title>
+<link rel="canonical" href="https://analyticswithgunjan.in/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Analytics with Gunjan">
+<meta property="og:title" content="Gunjan Kumar | Senior Business Analyst, BI &amp; Data Analytics">
+<meta property="og:description" content="10+ years turning billing, invoicing and revenue data into decision-ready business intelligence. Case studies, projects, experience and resume.">
+<meta property="og:url" content="https://analyticswithgunjan.in/">
+<meta property="og:image" content="https://analyticswithgunjan.in/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gunjan Kumar, Senior Business Analyst, BI and Data Analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gunjan Kumar | Senior Business Analyst, BI &amp; Data Analytics">
+<meta name="twitter:description" content="10+ years turning billing, invoicing and revenue data into decision-ready business intelligence.">
+<meta name="twitter:image" content="https://analyticswithgunjan.in/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Kumar","jobTitle":"Senior Business Analyst","url":"https://analyticswithgunjan.in/","image":"https://analyticswithgunjan.in/photo.jpg","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/gunjan-kumar-04a11936/"],"knowsAbout":["Business Analysis","Business Intelligence","Data Analytics","SQL","Tableau","Snowflake"]}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,7 +55,8 @@ img{max-width:100%;display:block}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
-.logo{font:700 24px "Space Grotesk",sans-serif;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo{font:700 24px "Space Grotesk",sans-serif;text-decoration:none;color:var(--ink);margin-right:auto;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;border-radius:8px}
 .logo span{color:var(--mint)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .links a{text-decoration:none;font-size:15px;padding:10px 2px;color:var(--mute)}
@@ -153,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
-<a class="logo" href="#top">GK<span>.</span></a>
+<a class="logo" href="#top" aria-label="Gunjan Kumar, home"><img src="logo-mark.svg" alt="" width="34" height="34"><b style="font-weight:700">GK<span>.</span></b></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <div class="links" id="links">
 <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
@@ -270,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p id="msg-status" role="status"></p>
 </form>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Gunjan Kumar</span><span>Senior Business Analyst · BI &amp; Data Analytics · Bengaluru</span></div></footer>
+<footer><div class="wrap"><span style="display:inline-flex;align-items:center;gap:8px"><img src="logo-mark.svg" alt="" width="20" height="20">© 2026 Gunjan Kumar · Analytics with Gunjan</span><span>Senior Business Analyst · BI &amp; Data Analytics · Bengaluru</span></div></footer>
 
 <script>
 {
@@ -385,6 +405,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.dl'))setMenu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false)}});
 dm.addEventListener('click',()=>setMenu(false));
 }
+</script>
+<script>
+/* Visitor stats (GoatCounter). To switch on: put your GoatCounter code between the quotes, e.g. const GOATCOUNTER_CODE='analyticswithgunjan'; */
+{const GOATCOUNTER_CODE='';if(GOATCOUNTER_CODE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER_CODE+'.goatcounter.com/count';document.body.appendChild(g)}}
 </script>
 </body>
 </html>
